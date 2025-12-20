@@ -1,4 +1,3 @@
-// src/models/User.model.js
 import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
@@ -6,9 +5,10 @@ const userSchema = new mongoose.Schema(
     name: { type: String, required: true },
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true },
-    balance: { type: Number, default: 1000 }, // starting balance
+    balance: { type: Number, default: 1000 },
   },
   { timestamps: true }
 );
 
-export default mongoose.model("User", userSchema);
+export default mongoose.models.User ||
+  mongoose.model("User", userSchema);

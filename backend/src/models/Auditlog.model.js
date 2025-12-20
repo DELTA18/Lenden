@@ -1,4 +1,3 @@
-// src/models/AuditLog.model.js
 import mongoose from "mongoose";
 
 const auditLogSchema = new mongoose.Schema(
@@ -13,7 +12,10 @@ const auditLogSchema = new mongoose.Schema(
       ref: "User",
       required: true,
     },
-    amount: { type: Number, required: true },
+    amount: {
+      type: Number,
+      required: true,
+    },
     status: {
       type: String,
       enum: ["SUCCESS", "FAILED"],
@@ -23,4 +25,5 @@ const auditLogSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-export default mongoose.model("AuditLog", auditLogSchema);
+export default mongoose.models.AuditLog ||
+  mongoose.model("AuditLog", auditLogSchema);
