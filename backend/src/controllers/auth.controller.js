@@ -62,3 +62,13 @@ export const loginUser = async (req, res, next) => {
     next(error);
   }
 };
+
+export const getMe = async (req, res) => {
+  res.status(200).json({
+    id: req.user._id,
+    name: req.user.name,
+    email: req.user.email,
+    balance: req.user.balance,
+  });
+  
+};
